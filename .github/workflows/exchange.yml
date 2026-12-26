@@ -1,0 +1,51 @@
+name: exchange
+
+# An issue titled "buy 10" is an order. This matches it, redraws the book and closes the issue.
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+# One run at a time. GitHub may drop queued runs, so each run takes every open order, not just its own.
+concurrency:
+  group: exchange
+
+jobs:
+  match:
+    if: startsWith(github.event.issue.title, 'buy ') || startsWith(github.event.issue.title, 'sell ')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: alienxviking/limit-order-book
+          ref: 2588947c091d310e273813595f63c95c001c3796
+          path: exchange/lob
+          persist-credentials: false
+      - name: Build the engine
+        run: g++ -std=c++17 -O2 -Wall -Wextra -I exchange/lob exchange/engine.cpp -o exchange/engine
+      - name: Match
+        run: |
+          gh issue list --state open --limit 200 --json number,title,author,createdAt > exchange/pending.json
+          python3 exchange/trade.py exchange/pending.json exchange/engine
+      - name: Publish the book
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add exchange/orders.csv exchange/book.svg
+          git diff --cached --quiet && exit 0
+          git commit -m "exchange: new orders"
+          git pull --rebase && git push
+      - name: Reply
+        run: |
+          jq -c '.[]' exchange/replies.json | while read -r r; do
+            n=$(jq -r .number <<< "$r")
+            jq -r .body <<< "$r" | gh issue comment "$n" --body-file -
+            gh issue close "$n" < /dev/null
+          done

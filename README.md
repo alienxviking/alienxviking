@@ -1,46 +1,58 @@
-<a href="https://github.com/alienxviking/quant"><img src="./assets/hero.svg" width="100%" alt="Snehangshu Roy — systems + AI engineer. Rust / C++ trading infra, AI agents, RAG and LLM evals, AWS, Kubernetes and Terraform. Open to contract work."/></a>
+<img src="./assets/hero.svg" width="100%" alt="Snehangshu Roy, systems and AI engineer. Third-year CS student in Bengaluru. Open to contract work."/>
+
+**[Portfolio](https://snehangshu-roy-portfolio.vercel.app/)** · **[LinkedIn](https://www.linkedin.com/in/snehangshu-roy/)** · **[X](https://x.com/SnehangshuRoy15)** · **[snehangshu.roy.mail@gmail.com](mailto:snehangshu.roy.mail@gmail.com)**
+
+## This README is a stock exchange
+
+You can trade me. Press a button, submit the issue it opens, and a C++ matching engine fills your order, moves the price and redraws the book.
+
+<img src="./exchange/book.svg" width="100%" alt="Live order book for $ROY: last price, recent trades and the five best prices on each side"/>
 
 <p align="center">
-  <a href="https://snehangshu-roy-portfolio.vercel.app/"><img src="https://img.shields.io/badge/Portfolio-0d1117?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio"/></a>
-  <a href="https://www.linkedin.com/in/snehangshu-roy/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge" alt="LinkedIn"/></a>
-  <a href="https://x.com/SnehangshuRoy15"><img src="https://img.shields.io/badge/X-0d1117?style=for-the-badge&logo=x&logoColor=white" alt="X"/></a>
-  <a href="mailto:snehangshu.roy.mail@gmail.com"><img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/></a>
+  <a href="https://github.com/alienxviking/alienxviking/issues/new?title=buy%2010&body=Submit%20this%20issue%20to%20send%20your%20order."><img src="./assets/buy.svg" width="32%" alt="Buy 10"/></a>
+  <a href="https://github.com/alienxviking/alienxviking/issues/new?title=sell%2010&body=Submit%20this%20issue%20to%20send%20your%20order."><img src="./assets/sell.svg" width="32%" alt="Sell 10"/></a>
+  <a href="https://github.com/alienxviking/alienxviking/issues/new?title=buy%205%20at%2099.80&body=Change%20the%20title%20to%20the%20order%20you%20want%2C%20like%20%22sell%203%20at%20100.40%22%2C%20then%20submit."><img src="./assets/limit.svg" width="32%" alt="Set your own price"/></a>
 </p>
 
-<img src="./assets/stats.svg" width="100%" alt="~65K lines of Rust · 797 tests green · 97.9M frames captured, 0 missing · paper vs backtest P&L matched to the satoshi · 38.3 ns order-book cancel"/>
+<details>
+<summary>How it works</summary>
+<br>
 
-## Flagship: [quant](https://github.com/alienxviking/quant)
+- The price levels run on the flat-array book from [limit-order-book](https://github.com/alienxviking/limit-order-book), which I built with Saniya Patil. [`engine.cpp`](exchange/engine.cpp) adds matching, accounts and a house that always quotes both sides.
+- Every order is a line in [`orders.csv`](exchange/orders.csv). The market is rebuilt by replaying that file, so anyone can check the price.
+- A price you set waits in the book until another visitor trades with you.
+- Buying pushes the price up and selling pushes it down, but a [test](exchange/test.py) checks that you can't profit by trading against yourself.
+- It's play money. Orders are 1 to 25 units, 10 a day each.
 
-A quantitative trading platform in Rust. One strategy binary runs **backtest, paper and live trading with no code changes**. Only the data source and the venue are swapped, so a backtest can't describe a system that was never run. Money is fixed-point `i64` with float arithmetic denied workspace-wide. The engine dispatches on receive time only, so lookahead bias has no way in. Every order passes a risk layer that the strategy can't bypass.
+</details>
 
-<a href="https://github.com/alienxviking/quant"><img src="./assets/quant.svg" width="100%" alt="quant architecture, cycling through backtest, paper and live modes, next to the M5 result: a 14-day live paper run whose fills, cash and realized P&L matched the backtest exactly on BTCUSDT and ETHUSDT."/></a>
+## Work
 
-<sub>**Now:** M8, taking it live with tiny capital. The bar: our record and the exchange's agree exactly, for every order.</sub>
+<a href="https://github.com/alienxviking/quant"><img src="./assets/quant.svg" width="100%" alt="quant, in Rust: zero satoshi between 14 days of live paper trading and a backtest of the same 14 days"/></a>
 
-## Selected work
+[**quant**](https://github.com/alienxviking/quant) is a trading platform where backtest, paper and live run the same code, and only the data source and the venue change. It's about 80,800 lines of Rust with 917 tests, and it captured 97.9 million market-data frames in that run with none missing. Next is live trading with a very small amount of money.
+
+<a href="https://github.com/search?q=author%3Aalienxviking+is%3Apr+is%3Amerged+-user%3Aalienxviking+-user%3Alakshay776&type=pullrequests"><img src="./assets/oss.svg" width="100%" alt="29 pull requests merged upstream: typeshed 17, Gutenberg 7, PyRIT 3, XGBoost 1, DeepLense 1"/></a>
+
+Merged into Python's type stubs, the WordPress editor, Microsoft's AI red-teaming toolkit, XGBoost and ML4SCI. In review: [ruff](https://github.com/astral-sh/ruff/pull/31539), [Plane](https://github.com/makeplane/plane/pull/10531) and [GitNexus](https://github.com/abhigyanpatwari/GitNexus/pull/4827).
 
 <p align="center">
-  <a href="https://github.com/alienxviking/redpen"><img src="./assets/redpen.svg" width="49%" alt="RedPen: AI marking that ties every mark to a verbatim quote and boxes the mistake on the page"/></a>
-  <a href="https://github.com/alienxviking/limit-order-book"><img src="./assets/orderbook.svg" width="49%" alt="Limit order book in C++: 56.7 ns add and 38.3 ns cancel, 3.8x faster than std::map overall"/></a>
+  <a href="https://ruckus-game.vercel.app"><img src="./assets/ruckus.svg" width="49%" alt="Ruckus: 42 party games in the browser. Send a link, no sign-up."/></a>
+  <a href="https://github.com/alienxviking/redpen"><img src="./assets/redpen.svg" width="49%" alt="RedPen: AI marking that has to box the mistake and quote it"/></a>
 </p>
 <p align="center">
-  <a href="https://github.com/alienxviking/sift"><img src="./assets/sift.svg" width="49%" alt="sift: hybrid keyword + semantic document search fused with Reciprocal Rank Fusion"/></a>
-  <a href="https://github.com/alienxviking/web-automation-agent"><img src="./assets/agent.svg" width="49%" alt="web-automation-agent: a vision-LLM browser agent that clicks and types from screenshots"/></a>
-</p>
-<p align="center">
-  <a href="https://github.com/alienxviking/nexo"><img src="./assets/nexo.svg" width="49%" alt="nexo: real-time chat with read receipts, scaled out over Redis pub/sub"/></a>
-  <a href="https://github.com/alienxviking/devops-homework"><img src="./assets/devops.svg" width="49%" alt="DevOps on real AWS: security-gated CI/CD to EKS with Helm and Argo CD"/></a>
+  <a href="https://github.com/alienxviking/limit-order-book"><img src="./assets/orderbook.svg" width="49%" alt="Order book in C++: cancels an order in 38.3 ns, against 201.6 ns for std::map and 471.2 ns for a heap"/></a>
+  <a href="https://github.com/alienxviking/due"><img src="./assets/due.svg" width="49%" alt="Due: my batch's deadlines on one board, with push reminders 24 hours and 2 hours before"/></a>
 </p>
 
-<p align="center"><sub>
-  Live demos: <a href="https://sift-docprocess.vercel.app/">sift</a> · <a href="https://nexo-chatapp.vercel.app">nexo</a> · <a href="https://momentum-seven-flame.vercel.app">momentum</a> (habit-accountability PWA) &nbsp;|&nbsp;
-  Low-level design in Java: <a href="https://github.com/alienxviking/rate-limiter">rate-limiter</a> · <a href="https://github.com/alienxviking/distributed-cache">distributed-cache</a> · <a href="https://github.com/alienxviking/parking-lot">parking-lot</a>
-</sub></p>
+| Also built | |
+|---|---|
+| [**TripBoard**](https://github.com/alienxviking/tripboard) | A small app taken all the way to production: Terraform, EKS, Helm, Argo CD, and CI that blocks on security scans |
+| [**sift**](https://github.com/alienxviking/sift) | Document search that merges keyword and semantic results. [Live](https://sift-docprocess.vercel.app/) |
+| [**web-automation-agent**](https://github.com/alienxviking/web-automation-agent) | A browser agent that decides where to click from screenshots |
+| [**nexo**](https://github.com/alienxviking/nexo) | Real-time chat that scales out over Redis pub/sub. [Live](https://nexo-chatapp.vercel.app) |
+| [**search-typeahead**](https://github.com/alienxviking/search-typeahead) | Autocomplete over Wikipedia titles, with a trie and three Redis nodes |
 
-## Stack
+**I mostly use** Rust, C++, Python, TypeScript and Java, with Postgres, Redis, Next.js, FastAPI, Docker, Kubernetes, Terraform and AWS.
 
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=rust,cpp,python,ts,java,fastapi,nextjs,spring,postgres,redis,docker,kubernetes,terraform,aws,githubactions,linux&perline=8&theme=dark" alt="Rust, C++, Python, TypeScript, Java, FastAPI, Next.js, Spring, PostgreSQL, Redis, Docker, Kubernetes, Terraform, AWS, GitHub Actions, Linux"/>
-</p>
-
-<a href="mailto:snehangshu.roy.mail@gmail.com"><img src="./assets/contact.svg" width="100%" alt="Have something hard to build? Let's talk — snehangshu.roy.mail@gmail.com. Backend & systems, AI agents & RAG, cloud infrastructure."/></a>
+**Have something hard to build?** [Email me](mailto:snehangshu.roy.mail@gmail.com). I'm open to contract work.
