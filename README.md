@@ -32,6 +32,10 @@ You can trade me. Press a button, submit the issue it opens, and a C++ matching 
 
 [**quant**](https://github.com/alienxviking/quant) is a trading platform where backtest, paper and live run the same code, and only the data source and the venue change. It's about 80,800 lines of Rust with 917 tests, and it captured 97.9 million market-data frames in that run with none missing. Next is live trading with a very small amount of money.
 
+<img src="./assets/azaro.svg" width="100%" alt="AZARO, in Rust: a voice assistant that runs my Windows laptop, with the speech and language models on its own GPU"/>
+
+**AZARO** is a voice assistant that runs my Windows laptop: apps, files, windows, settings and my phone. Speech recognition and the language model run on the laptop, and risky actions wait for my approval. It's about 100,000 lines of Rust with 918 tests. The code is private for now, but I'm happy to demo it.
+
 <a href="https://github.com/search?q=author%3Aalienxviking+is%3Apr+is%3Amerged+-user%3Aalienxviking+-user%3Alakshay776&type=pullrequests"><img src="./assets/oss.svg" width="100%" alt="29 pull requests merged upstream: typeshed 17, Gutenberg 7, PyRIT 3, XGBoost 1, DeepLense 1"/></a>
 
 Merged into Python's type stubs, the WordPress editor, Microsoft's AI red-teaming toolkit, XGBoost and ML4SCI. In review: [ruff](https://github.com/astral-sh/ruff/pull/31539), [Plane](https://github.com/makeplane/plane/pull/10531) and [GitNexus](https://github.com/abhigyanpatwari/GitNexus/pull/4827).

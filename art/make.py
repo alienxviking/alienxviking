@@ -89,6 +89,26 @@ def oss():
     return c
 
 
+def azaro():
+    c = Canvas(1200, 470, "AZARO: a voice assistant that runs my Windows laptop, with the AI on the laptop itself.")
+    c.text(1160, 72, "Rust", 32, SOFT, anchor="end")
+    size = fit("AZARO", 620)
+    y = 60 + size * CAP
+    c.text(36, y, "AZARO", size, INK, "D")
+    c.para(40, y + 70, "I talk to my laptop and it does the work. The speech and language models run on its own GPU.", 32, 560)
+    # a spoken request, then the steps it becomes (real action names)
+    c.css.append("@keyframes say{from{opacity:0;transform:translateY(14px)}}.say{animation:say .5s " + EASE + " backwards}")
+    c.rect(720, 120, 440, 118, HOT, 'rx="8" class="say" style="animation-delay:.3s"')
+    c.text(746, 170, "Find my newest PDF", 32, BG, extra='class="say" style="animation-delay:.4s"')
+    c.text(746, 212, "and open it", 32, BG, extra='class="say" style="animation-delay:.4s"')
+    for i, step in enumerate(["file.find", "file.open"]):
+        top, wait = 262 + i * 84, f'class="say" style="animation-delay:{1.2 + i * .7:.1f}s"'
+        c.rect(720, top, 440, 68, PANEL, 'rx="8" ' + wait)
+        c.text(746, top + 45, step, 30, INK, "M", extra=wait)
+        c.add(f'<path d="M1094 {top + 35}l12 12 24-26" fill="none" stroke="{HOT}" stroke-width="6" {wait}/>')
+    return c
+
+
 def card(name, tech, label):
     c = Canvas(590, 460, label)
     c.text(32, 66, name, 36, INK, "D")
@@ -149,7 +169,7 @@ def due():
 
 
 IMAGES = {
-    "hero": hero, "quant": quant, "oss": oss, "redpen": redpen, "orderbook": orderbook, "ruckus": ruckus, "due": due,
+    "hero": hero, "quant": quant, "azaro": azaro, "oss": oss, "redpen": redpen, "orderbook": orderbook, "ruckus": ruckus, "due": due,
     "buy": lambda: button("BUY 10", INK, BG), "sell": lambda: button("SELL 10", HOT, BG),
     "limit": lambda: button("SET A PRICE", BG, INK, outline=True),
 }
